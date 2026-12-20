@@ -1,0 +1,16 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Model weights and full raw dataset (not re-submitted per course rules)
+openclip.npz
+data.csv
+
+# Generated retrieval exports
+results/
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/
