@@ -4,8 +4,8 @@ __pycache__/
 *.pyo
 
 # Model weights and full raw dataset (not re-submitted per course rules)
-openclip.npz
-data.csv
+/openclip.npz
+/data.csv
 
 # Generated retrieval exports
 results/
