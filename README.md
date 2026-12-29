@@ -88,6 +88,11 @@ python -B test.py --text "a panda" --output results
 ├── helpers.py              # 数值辅助原语（已提供）
 ├── test.py                 # 命令行入口：--check / --text / --image / --interactive / --output
 ├── demo_data/              # 10 张演示图、cases.json、教师参考 reference.npz、原始记录 data.csv
+├── report.pdf              # 实验报告（5 页，SZU 模板，Overleaf / XeLaTeX 编译）
+├── overleaf/               # 报告 LaTeX 源码（可直接上传 Overleaf）
+│   ├── main.tex            # 报告主文件（图 1 为 TikZ 绘制的双塔数据流）
+│   ├── figs/evidence.png   # 图 2：实测得分分布与 10 案例 Top-1/Top-2 分差
+│   └── README.md           # Overleaf 编译说明与报告结构
 └── docs/
     ├── P4-code-walkthrough-and-interview-guide.pdf   # 55 页：新增代码逐行详解 + 面试教学手册
     ├── P4-code-walkthrough-and-interview-guide.docx  # 同内容 Word 版
@@ -111,6 +116,13 @@ python -B test.py --text "a panda" --output results
 | TODO-08 | `clip.py` / `CLIP.similarity` | 1 | `[N,512] @ [512,M] → [N,M]` 余弦相似度矩阵 |
 | TODO-09 | `clip.py` / `CLIP.contrastive_loss` | 6 | 图→文与文→图两方向交叉熵，减最大值稳定，`exp(logit_scale)≈100` |
 | **合计** | | **52** | 45 处步骤空位（两处 `for` 循环占多行） |
+
+## 实验报告（Overleaf 模板）
+
+- 编译产物：根目录 `report.pdf`（共 5 页：封面、3 页正文、批阅页，基于深圳大学实验报告模板）
+- 源码目录：`overleaf/`，在 Overleaf 新建项目后上传整个目录，**Compiler 选择 XeLaTeX** 即可重新编译
+- 报告结构：Objectives → Overview（图 1 双塔数据流，TikZ）→ Implementations（注意力、因果编码与 EOT 池化关键代码、权重方向与对称损失）→ Results（实测表与图 2 证据）→ Discussion
+- 模板仓库：<https://github.com/ChaoFan996/Experiment-Report-Template-SZU>（原作者 Chao Fan、Kewei Ou）
 
 ## 文档：逐行详解与面试手册
 
